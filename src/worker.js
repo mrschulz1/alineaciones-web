@@ -1,4 +1,4 @@
-.const REDIRECTS_301 = {
+const REDIRECTS_301 = {
   "/contact-1": "/contacto/",
   "/contact-1/": "/contacto/",
   "/service-page/alineaci%C3%B3n-y-balanceo": "/servicios/alineacion-y-balanceo/",
