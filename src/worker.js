@@ -6,9 +6,9 @@ const REDIRECTS_301 = {
 };
 
 const DURATIONS = {
-  "Alineación 3D y Geometría": 60,
-  "Cuadratura de Chasis": 120,
-  "Tren Delantero y Suspensión": 90,
+  "Alineación y Balanceo": 30,
+  "Presupuestos Geometria/Cuadratura": 30,
+  "Agendar Cita para reparación": 30,
 };
 
 const ALL_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
