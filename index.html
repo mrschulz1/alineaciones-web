@@ -50,39 +50,181 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">Alineaciones Bustamante</a>
-    <a class="btn btn--primary" href="/reservas/">Agendar hora</a>
+    <div class="container topbar__inner">
+      <a class="brand" href="/">Alineaciones Bustamante</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="/alineacion/">Alineación</a>
+        <a href="/geometria/">Geometría</a>
+        <a href="/tren-delantero/">Tren delantero</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <a class="btn btn--primary" href="/reservas/">Agendar hora</a>
+    </div>
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">Ñuñoa, Santiago · Precisión mecánica</p>
-      <h1>Alineación 3D, tren delantero y cuadratura de chasis</h1>
-      <p class="lead">Diagnóstico técnico claro, cotización transparente y agenda directa sin esperas innecesarias.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="/reservas/">Reservar atención</a>
-        <a class="btn btn--ghost" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20cotizar%20en%20Alineaciones%20Bustamante" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Ñuñoa, Santiago · Precisión mecánica</p>
+          <h1>Alineación 3D, tren delantero y cuadratura de chasis</h1>
+          <p class="lead">Diagnóstico técnico claro, cotización transparente y agenda directa sin esperas innecesarias.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/reservas/">Reservar atención</a>
+            <a class="btn btn--ghost" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20cotizar%20en%20Alineaciones%20Bustamante" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          </div>
+          <ul class="trust-list">
+            <li>Lectura de ángulos y diagnóstico antes de intervenir</li>
+            <li>Especialistas en suspensión y estructura</li>
+            <li>Atención directa para particulares y flotas</li>
+          </ul>
+        </div>
+        <aside class="hero__panel" aria-label="Resumen de taller">
+          <h2>Qué resolvemos hoy</h2>
+          <ul class="check-list">
+            <li>Volante chueco o tironeo hacia un lado</li>
+            <li>Desgaste irregular en bordes de neumáticos</li>
+            <li>Golpes en baches, soleras o impactos frontales</li>
+            <li>Golpeteos, holguras o vibraciones en tren delantero</li>
+          </ul>
+          <div class="panel__meta">
+            <div>
+              <strong>Ubicación</strong>
+              <span>Ñuñoa, Región Metropolitana</span>
+            </div>
+            <div>
+              <strong>Respuesta</strong>
+              <span>Cotización previa a la reparación</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="services" aria-label="Servicios principales">
-      <article class="card">
-        <h2>Alineación y Geometría</h2>
-        <p>Corrección de ángulos para desgaste parejo de neumáticos y volante centrado.</p>
-        <a href="/alineacion">Ver detalle</a>
-      </article>
-      <article class="card">
-        <h2>Cuadratura de Chasis</h2>
-        <p>Enderezado estructural y evaluación dimensional post-impacto.</p>
-        <a href="/geometria">Ver detalle</a>
-      </article>
-      <article class="card">
-        <h2>Tren Delantero y Suspensión</h2>
-        <p>Cambio de componentes, ruidos, holguras y estabilidad en ruta.</p>
-        <a href="/tren-delantero">Ver detalle</a>
-      </article>
+    <section class="section" aria-label="Servicios principales">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Especialidades</p>
+          <h2>Servicios técnicos del taller</h2>
+          <p class="muted">Cada servicio parte por medir y confirmar el origen del problema para no cambiar piezas a ciegas.</p>
+        </div>
+
+        <div class="services">
+          <article class="card">
+            <span class="card__tag">Dirección</span>
+            <h2>Alineación y Geometría</h2>
+            <p>Corrección de convergencia, caída y avance para desgaste parejo de neumáticos y volante centrado.</p>
+            <ul class="card__bullets">
+              <li>Revisión previa de holguras básicas</li>
+              <li>Ajuste según especificación del fabricante</li>
+            </ul>
+            <a class="card__link" href="/alineacion/">Ver detalle →</a>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">Estructura</span>
+            <h2>Cuadratura de Chasis</h2>
+            <p>Enderezado estructural y evaluación dimensional post-impacto para recuperar cotas y aplomo.</p>
+            <ul class="card__bullets">
+              <li>Diagnóstico de descuadre y torsión</li>
+              <li>Preparación para tren delantero y carrocería</li>
+            </ul>
+            <a class="card__link" href="/geometria/">Ver detalle →</a>
+          </article>
+
+          <article class="card">
+            <span class="card__tag">Suspensión</span>
+            <h2>Tren Delantero y Suspensión</h2>
+            <p>Cambio de componentes, ruidos, holguras y estabilidad en ruta en tren delantero y trasero.</p>
+            <ul class="card__bullets">
+              <li>Bandejas, rótulas, terminales, bujes y amortiguadores</li>
+              <li>Recomendación final de alineación tras el cambio</li>
+            </ul>
+            <a class="card__link" href="/tren-delantero/">Ver detalle →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-label="Cómo trabajamos">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Proceso</p>
+          <h2>Cómo trabajamos en 3 pasos</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step__num">01</span>
+            <h3>Recepción y diagnóstico</h3>
+            <p>Revisamos el estado del vehículo, síntomas reportados y puntos críticos de dirección o chasis.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">02</span>
+            <h3>Cotización clara</h3>
+            <p>Te explicamos qué requiere intervención inmediata y qué puede esperar, sin cobros sorpresa.</p>
+          </div>
+          <div class="step">
+            <span class="step__num">03</span>
+            <h3>Ejecución y verificación</h3>
+            <p>Realizamos el ajuste o reparación y validamos el comportamiento final antes de entregar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Preguntas frecuentes">
+      <div class="container faq">
+        <div class="section__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Dudas habituales antes de venir</h2>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary>¿Cuándo conviene alinear y cuándo revisar primero el tren delantero?</summary>
+            <p>Si hay juegos en terminales, rótulas o bujes, conviene corregir esos componentes primero para que la alineación se mantenga en el tiempo.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Sirve la cuadratura de chasis después de un choque leve o cunetazo?</summary>
+            <p>Sí. Permite detectar desplazamientos que a simple vista no se notan y que impiden dejar el auto bien alineado.</p>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puedo cotizar antes de agendar?</summary>
+            <p>Sí, por WhatsApp o desde la sección de contacto puedes indicar marca, modelo, año y el síntoma del vehículo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div>
+          <h2>¿Listo para revisar tu vehículo?</h2>
+          <p>Agenda tu hora en línea o escríbenos para orientarte antes de venir al taller.</p>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/reservas/">Agendar hora</a>
+          <a class="btn btn--ghost" href="/contacto/">Ver contacto</a>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong class="brand">Alineaciones Bustamante</strong>
+        <p class="muted">Especialistas en alineación, balanceo, suspensión y cuadratura de chasis en Ñuñoa, Santiago.</p>
+      </div>
+      <div class="footer__links">
+        <a href="/alineacion/">Alineación</a>
+        <a href="/geometria/">Geometría</a>
+        <a href="/tren-delantero/">Tren delantero</a>
+        <a href="/servicios/alineacion-y-balanceo/">Alineación y balanceo</a>
+        <a href="/reservas/">Reservas</a>
+        <a href="/contacto/">Contacto</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- Barra fija inferior solo en móvil -->
   <nav class="sticky-mobile" aria-label="Acciones rápidas">
