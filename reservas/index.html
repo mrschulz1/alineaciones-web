@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar hora | Alineaciones Bustamante</title>
+  <meta name="description" content="Agenda tu hora de alineación 3D, tren delantero o cuadratura de chasis en Alineaciones Bustamante, Ñuñoa.">
+  <link rel="canonical" href="https://www.alineaciones.cl/reservas/">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="/" aria-label="Alineaciones Bustamante">
+        <img src="/assets/logo-alineaciones.png" alt="Alineaciones Bustamante" width="260" height="56" decoding="async">
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="/alineacion/">Alineación</a>
+        <a href="/geometria/">Geometría</a>
+        <a href="/tren-delantero/">Tren delantero</a>
+        <a href="/contacto/">Contacto</a>
+      </nav>
+      <a class="btn btn--primary" href="/reservas/">Agendar hora</a>
+    </div>
+  </header>
+  
+<main class="section">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">Agenda directa · Ñuñoa</p>
+      <h1>Agendar hora en el taller</h1>
+      <p class="muted">Selecciona el servicio, el bloque horario disponible y confirma tu reserva en Google Calendar.</p>
+    </div>
+
+    <form id="booking-form" class="card" novalidate>
+      <div class="grid-2">
+        <label>
+          <span>Servicio</span>
+          <select name="service" required>
+            <option value="Alineación 3D y Geometría">Alineación 3D y Geometría (60 min)</option>
+            <option value="Cuadratura de Chasis">Cuadratura de Chasis (120 min)</option>
+            <option value="Tren Delantero y Suspensión">Tren Delantero y Suspensión (90 min)</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Fecha</span>
+          <input type="date" name="date" required>
+        </label>
+      </div>
+
+      <div>
+        <span>Bloques disponibles (America/Santiago)</span>
+        <div id="slots" class="slots-grid" role="group" aria-label="Horarios disponibles"></div>
+        <input type="hidden" name="slot" required>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          <span>Nombre completo</span>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>
+          <span>Teléfono / WhatsApp</span>
+          <input type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" required>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          <span>Vehículo (marca, modelo, año)</span>
+          <input type="text" name="vehicle" placeholder="Ej. Kia Sportage 2021" required>
+        </label>
+        <label>
+          <span>Patente (opcional)</span>
+          <input type="text" name="plate" placeholder="Ej. ABCD12">
+        </label>
+      </div>
+
+      <label>
+        <span>Síntoma o comentario</span>
+        <textarea name="notes" rows="3" placeholder="Volante cargado, ruido en baches, post-impacto..."></textarea>
+      </label>
+
+      <div class="hero__actions">
+        <button type="submit" class="btn btn--primary" id="submit-btn">Confirmar hora</button>
+        <span id="form-status" class="muted" role="status"></span>
+      </div>
+    </form>
+  </div>
+</main>
+<script src="/assets/reservas.js" defer></script>
