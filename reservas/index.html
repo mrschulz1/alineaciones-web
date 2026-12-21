@@ -24,70 +24,105 @@
       <a class="btn btn--primary" href="/reservas/">Agendar hora</a>
     </div>
   </header>
-  
-<main class="section">
-  <div class="container">
-    <div class="section__head">
-      <p class="eyebrow">Agenda directa · Ñuñoa</p>
-      <h1>Agendar hora en el taller</h1>
-      <p class="muted">Selecciona el servicio, el bloque horario disponible y confirma tu reserva en Google Calendar.</p>
+
+  <main class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Agenda directa · Ñuñoa</p>
+        <h1>Agendar hora en el taller</h1>
+        <p class="muted">Selecciona el servicio, el bloque horario disponible y confirma tu reserva en Google Calendar.</p>
+      </div>
+
+      <form id="booking-form" class="card" novalidate>
+        <div class="form-step">
+          <span class="form-step__title">1. Servicio y fecha</span>
+          <div class="grid-2">
+            <label>
+              <span>Servicio</span>
+              <select name="service" required>
+                <option value="Alineación 3D y Geometría">Alineación 3D y Geometría (60 min)</option>
+                <option value="Cuadratura de Chasis">Cuadratura de Chasis (120 min)</option>
+                <option value="Tren Delantero y Suspensión">Tren Delantero y Suspensión (90 min)</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Fecha</span>
+              <input type="date" name="date" required>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <span class="form-step__title">2. Elige un bloque horario (America/Santiago)</span>
+          <div id="slots" class="slots-grid" role="group" aria-label="Horarios disponibles"></div>
+          <input type="hidden" name="slot" required>
+        </div>
+
+        <div class="form-step">
+          <span class="form-step__title">3. Datos del cliente y vehículo</span>
+          <div class="grid-2">
+            <label>
+              <span>Nombre completo</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>
+              <span>Teléfono / WhatsApp</span>
+              <input type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" required>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label>
+              <span>Vehículo (marca, modelo, año)</span>
+              <input type="text" name="vehicle" placeholder="Ej. Kia Sportage 2021" required>
+            </label>
+            <label>
+              <span>Patente (opcional)</span>
+              <input type="text" name="plate" placeholder="Ej. ABCD12">
+            </label>
+          </div>
+
+          <label>
+            <span>Síntoma o comentario</span>
+            <textarea name="notes" rows="3" placeholder="Volante cargado, ruido en baches, post-impacto..."></textarea>
+          </label>
+        </div>
+
+        <div class="hero__actions">
+          <button type="submit" class="btn btn--primary" id="submit-btn">Confirmar hora</button>
+          <span id="form-status" class="muted" role="status"></span>
+          <a id="wa-confirm" class="btn btn--ghost" href="#" target="_blank" rel="noopener" hidden>Guardar comprobante por WhatsApp</a>
+        </div>
+      </form>
     </div>
+  </main>
 
-    <form id="booking-form" class="card" novalidate>
-      <div class="grid-2">
-        <label>
-          <span>Servicio</span>
-          <select name="service" required>
-            <option value="Alineación 3D y Geometría">Alineación 3D y Geometría (60 min)</option>
-            <option value="Cuadratura de Chasis">Cuadratura de Chasis (120 min)</option>
-            <option value="Tren Delantero y Suspensión">Tren Delantero y Suspensión (90 min)</option>
-          </select>
-        </label>
-
-        <label>
-          <span>Fecha</span>
-          <input type="date" name="date" required>
-        </label>
-      </div>
-
+  <footer class="footer">
+    <div class="container footer__grid">
       <div>
-        <span>Bloques disponibles (America/Santiago)</span>
-        <div id="slots" class="slots-grid" role="group" aria-label="Horarios disponibles"></div>
-        <input type="hidden" name="slot" required>
+        <a class="brand" href="/" aria-label="Alineaciones Bustamante">
+          <img src="/assets/logo-alineaciones.png" alt="Alineaciones Bustamante" width="260" height="56" decoding="async">
+        </a>
+        <p class="muted">Especialistas en alineación, balanceo, suspensión y cuadratura de chasis en Ñuñoa, Santiago.</p>
       </div>
-
-      <div class="grid-2">
-        <label>
-          <span>Nombre completo</span>
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
-        <label>
-          <span>Teléfono / WhatsApp</span>
-          <input type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" required>
-        </label>
+      <div class="footer__links">
+        <a href="/alineacion/">Alineación</a>
+        <a href="/geometria/">Geometría</a>
+        <a href="/tren-delantero/">Tren delantero</a>
+        <a href="/servicios/alineacion-y-balanceo/">Alineación y balanceo</a>
+        <a href="/reservas/">Reservas</a>
+        <a href="/contacto/">Contacto</a>
       </div>
+    </div>
+  </footer>
 
-      <div class="grid-2">
-        <label>
-          <span>Vehículo (marca, modelo, año)</span>
-          <input type="text" name="vehicle" placeholder="Ej. Kia Sportage 2021" required>
-        </label>
-        <label>
-          <span>Patente (opcional)</span>
-          <input type="text" name="plate" placeholder="Ej. ABCD12">
-        </label>
-      </div>
+  <nav class="sticky-mobile" aria-label="Acciones rápidas">
+    <a href="tel:+56200000000">Llamar</a>
+    <a href="https://wa.me/56900000000" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="/reservas/" class="is-accent">Reservar</a>
+  </nav>
 
-      <label>
-        <span>Síntoma o comentario</span>
-        <textarea name="notes" rows="3" placeholder="Volante cargado, ruido en baches, post-impacto..."></textarea>
-      </label>
-
-      <div class="hero__actions">
-        <button type="submit" class="btn btn--primary" id="submit-btn">Confirmar hora</button>
-        <span id="form-status" class="muted" role="status"></span>
-      </div>
-    </form>
-  </div>
-</main>
-<script src="/assets/reservas.js" defer></script>
+  <script src="/assets/reservas.js" defer></script>
+</body>
+</html>

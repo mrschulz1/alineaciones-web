@@ -607,3 +607,130 @@ input, select, textarea {
   padding: 14px 22px;
   cursor: pointer;
 }
+/* Formulario de reservas: pasos, foco y botones interactivos */
+#booking-form.card {
+  gap: 22px;
+  padding: 28px;
+  background: linear-gradient(180deg, #161b24 0%, #11151d 100%);
+  border-color: #2f3a4f;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+}
+
+.form-step {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-step:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.form-step__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+#booking-form input,
+#booking-form select,
+#booking-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #323e54;
+  background: #0b0e13;
+  color: var(--text);
+  font: inherit;
+  color-scheme: dark;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#booking-form input::placeholder,
+#booking-form textarea::placeholder {
+  color: #6f7c94;
+}
+
+#booking-form input:hover,
+#booking-form select:hover,
+#booking-form textarea:hover {
+  border-color: #526485;
+  background: #0f131a;
+}
+
+#booking-form input:focus,
+#booking-form select:focus,
+#booking-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(225, 29, 42, 0.22);
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.slot-btn {
+  padding: 12px 10px;
+  background: #1a2130;
+  border: 1.5px solid #3a4861;
+  color: #eef2f7;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.slot-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #fca5a5;
+  background: #232c3f;
+}
+
+.slot-btn.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(225, 29, 42, 0.35);
+}
+
+.slot-btn:disabled {
+  background: #11151c;
+  border-color: #232a38;
+  color: #5c667a;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+#booking-form .hero__actions {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+
+#submit-btn {
+  min-width: 190px;
+  padding: 14px 22px;
+  cursor: pointer;
+}
