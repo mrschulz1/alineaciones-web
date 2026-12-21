@@ -11,7 +11,7 @@ const DURATIONS = {
   "Tren Delantero y Suspensión": 90,
 };
 
-const ALL_SLOTS = ["09:00", "10:30", "12:00", "14:30", "16:00", "17:30"];
+const ALL_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
 
 function getChileOffset(dateStr, timeStr = "12:00") {
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -89,8 +89,8 @@ export async function handleReservasApi(request, env) {
         return Response.json({ error: "Fecha inválida" }, { status: 400 });
       }
 
-      const timeMin = toChileIsoOffset(date, "08:30");
-      const timeMax = toChileIsoOffset(date, "19:00");
+      const timeMin = toChileIsoOffset(date, "10:00");
+      const timeMax = toChileIsoOffset(date, "12:30");
 
       const fbRes = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
         method: "POST",
