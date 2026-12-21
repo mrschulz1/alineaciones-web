@@ -6,12 +6,37 @@ const REDIRECTS_301 = {
 };
 
 const DURATIONS = {
-  "Alineación y Balanceo": 30,
-  "Presupuestos Geometria/Cuadratura": 30,
-  "Agendar Cita para reparación": 30,
+  "Alineación 3D y Geometría": 60,
+  "Cuadratura de Chasis": 120,
+  "Tren Delantero y Suspensión": 90,
 };
 
 const ALL_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
+const BUSINESS_DAYS_WINDOW = 5;
+
+function getTodaySantiagoDateStr() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function getNextBusinessDates(count = BUSINESS_DAYS_WINDOW) {
+  const dates = [];
+  const [y, m, d] = getTodaySantiagoDateStr().split("-").map(Number);
+  const cursor = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+
+  while (dates.length < count) {
+    const weekday = cursor.getUTCDay(); // 0 = domingo, 6 = sábado
+    if (weekday !== 0 && weekday !== 6) {
+      dates.push(cursor.toISOString().slice(0, 10));
+    }
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+  return dates;
+}
 
 function getChileOffset(dateStr, timeStr = "12:00") {
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -79,6 +104,7 @@ export async function handleReservasApi(request, env) {
   const url = new URL(request.url);
   const calendarId = env.GOOGLE_CALENDAR_ID || "primary";
   const calIdEncoded = encodeURIComponent(calendarId);
+  const allowedDates = getNextBusinessDates(BUSINESS_DAYS_WINDOW);
 
   try {
     const token = await getGoogleAccessToken(env);
@@ -86,11 +112,23 @@ export async function handleReservasApi(request, env) {
     if (request.method === "GET") {
       const date = url.searchParams.get("date");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) {
-        return Response.json({ error: "Fecha inválida" }, { status: 400 });
+        return Response.json(
+          { error: "Fecha inválida", slots: [], busySlots: [], allowedDates },
+          { status: 400 }
+        );
       }
 
-      const timeMin = toChileIsoOffset(date, "10:00");
-      const timeMax = toChileIsoOffset(date, "12:30");
+      if (!allowedDates.includes(date)) {
+        return Response.json({
+          slots: [],
+          busySlots: [],
+          allowedDates,
+          error: "Solo se agenda de lunes a viernes dentro de los próximos 5 días hábiles.",
+        });
+      }
+
+      const timeMin = toChileIsoOffset(date, "09:30");
+      const timeMax = toChileIsoOffset(date, "13:30");
 
       const fbRes = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
         method: "POST",
@@ -117,12 +155,12 @@ export async function handleReservasApi(request, env) {
       const busy = fb.calendars?.[calendarId]?.busy || [];
       const busySlots = ALL_SLOTS.filter((slot) => {
         const start = new Date(toChileIsoOffset(date, slot)).getTime();
-        const end = start + 60 * 60 * 1000;
+        const end = start + 30 * 60 * 1000;
         return busy.some((b) => start < new Date(b.end).getTime() && end > new Date(b.start).getTime());
       });
       const slots = ALL_SLOTS.filter((slot) => !busySlots.includes(slot));
 
-      return Response.json({ slots, busySlots });
+      return Response.json({ slots, busySlots, allowedDates });
     }
 
     if (request.method === "POST") {
@@ -133,7 +171,21 @@ export async function handleReservasApi(request, env) {
         return Response.json({ error: "Faltan campos obligatorios" }, { status: 400 });
       }
 
-      const durationMin = DURATIONS[service] || 60;
+      if (!allowedDates.includes(date)) {
+        return Response.json(
+          { error: "Solo se puede agendar de lunes a viernes dentro de los próximos 5 días hábiles." },
+          { status: 400 }
+        );
+      }
+
+      if (!ALL_SLOTS.includes(slot)) {
+        return Response.json(
+          { error: "Horario inválido. Elige un bloque entre 10:00 y 12:30." },
+          { status: 400 }
+        );
+      }
+
+      const durationMin = DURATIONS[service] || 30;
       const startIso = toChileIsoOffset(date, slot);
       const endMs = new Date(startIso).getTime() + durationMin * 60 * 1000;
       const endIso = formatChileIsoFromMs(endMs, date);
