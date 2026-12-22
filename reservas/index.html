@@ -33,68 +33,90 @@
         <p class="muted">Selecciona el servicio, el bloque horario disponible y confirma tu reserva en Google Calendar.</p>
       </div>
 
-      <form id="booking-form" class="card" novalidate>
-        <div class="form-step">
-          <span class="form-step__title">1. Servicio y fecha</span>
-          <div class="grid-2">
-            <label>
-              <span>Servicio</span>
-              <select name="service" required>
-                <option value="Alineación 3D y Geometría">Alineación y Balanceo (30 min)</option>
-                <option value="Cuadratura de Chasis">Presupuestos Geometria/Cuadratura (30 min)</option>
-                <option value="Tren Delantero y Suspensión">Agendar Cita para reparación (30 min)</option>
-              </select>
-            </label>
+   <div class="booking-layout">
+        <form id="booking-form" class="card" novalidate>
+          <div class="form-step">
+            <span class="form-step__title">1. Servicio y fecha</span>
+            <div class="grid-2">
+              <label>
+                <span>Servicio</span>
+                <select name="service" required>
+                  <option value="Alineación 3D y Geometría">Alineación y Balanceo (30 min)</option>
+                  <option value="Cuadratura de Chasis">Presupuestos Geometria/Cuadratura (30 min)</option>
+                  <option value="Tren Delantero y Suspensión">Agendar Cita para reparación (30 min)</option>
+                </select>
+              </label>
 
-            <label>
-              <span>Fecha</span>
-              <input type="date" name="date" required>
-            </label>
-          </div>
-        </div>
-
-        <div class="form-step">
-          <span class="form-step__title">2. Elige un bloque horario (America/Santiago)</span>
-          <div id="slots" class="slots-grid" role="group" aria-label="Horarios disponibles"></div>
-          <input type="hidden" name="slot" required>
-        </div>
-
-        <div class="form-step">
-          <span class="form-step__title">3. Datos del cliente y vehículo</span>
-          <div class="grid-2">
-            <label>
-              <span>Nombre completo</span>
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label>
-              <span>Teléfono / WhatsApp</span>
-              <input type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" required>
-            </label>
+              <label>
+                <span>Fecha</span>
+                <input type="date" name="date" required>
+              </label>
+            </div>
           </div>
 
-          <div class="grid-2">
+          <div class="form-step">
+            <span class="form-step__title">2. Elige un bloque horario (America/Santiago)</span>
+            <div id="slots" class="slots-grid" role="group" aria-label="Horarios disponibles"></div>
+            <input type="hidden" name="slot" required>
+          </div>
+
+          <div class="form-step">
+            <span class="form-step__title">3. Datos del cliente y vehículo</span>
+            <div class="grid-2">
+              <label>
+                <span>Nombre completo</span>
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>
+                <span>Teléfono / WhatsApp</span>
+                <input type="tel" name="phone" placeholder="+56 9 ..." autocomplete="tel" required>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                <span>Vehículo (marca, modelo, año)</span>
+                <input type="text" name="vehicle" placeholder="Ej. Kia Sportage 2021" required>
+              </label>
+              <label>
+                <span>Patente</span>
+                <input type="text" name="plate" placeholder="Ej. ABCD12" required>
+              </label>
+            </div>
+
             <label>
-              <span>Vehículo (marca, modelo, año)</span>
-              <input type="text" name="vehicle" placeholder="Ej. Kia Sportage 2021" required>
-            </label>
-            <label>
-              <span>Patente </span>
-              <input type="text" name="plate" placeholder="Ej. ABCD12" required>
+              <span>Síntoma o comentario</span>
+              <textarea name="notes" rows="3" placeholder="Volante cargado, ruido en baches, post-impacto..."></textarea>
             </label>
           </div>
 
-          <label>
-            <span>Síntoma o comentario</span>
-            <textarea name="notes" rows="3" placeholder="Volante cargado, ruido en baches, post-impacto..."></textarea>
-          </label>
-        </div>
+          <div class="hero__actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Confirmar hora</button>
+            <a id="wa-confirm" class="btn btn--ghost" href="#" target="_blank" rel="noopener" hidden>Guardar comprobante por WhatsApp</a>
+          </div>
+        </form>
 
-        <div class="hero__actions">
-          <button type="submit" class="btn btn--primary" id="submit-btn">Confirmar hora</button>
+        <aside class="booking-summary" aria-label="Resumen de reserva">
+          <p class="eyebrow">Resumen</p>
+          <div class="booking-summary__row">
+            <span>Servicio</span>
+            <strong id="sum-service">Alineación y Balanceo (30 min)</strong>
+          </div>
+          <div class="booking-summary__row">
+            <span>Fecha</span>
+            <strong id="sum-date">—</strong>
+          </div>
+          <div class="booking-summary__row">
+            <span>Horario</span>
+            <strong id="sum-slot">Por elegir</strong>
+          </div>
+          <div class="booking-summary__row">
+            <span>Ventana</span>
+            <strong>Lun–Vie · 5 días hábiles</strong>
+          </div>
           <span id="form-status" class="muted" role="status"></span>
-          <a id="wa-confirm" class="btn btn--ghost" href="#" target="_blank" rel="noopener" hidden>Guardar comprobante por WhatsApp</a>
-        </div>
-      </form>
+        </aside>
+      </div>
     </div>
   </main>
 

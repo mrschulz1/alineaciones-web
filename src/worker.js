@@ -6,9 +6,9 @@ const REDIRECTS_301 = {
 };
 
 const DURATIONS = {
-  "Alineación 3D y Geometría": 60,
-  "Cuadratura de Chasis": 120,
-  "Tren Delantero y Suspensión": 90,
+  "Alineación 3D y Geometría": 30,
+  "Cuadratura de Chasis": 30,
+  "Tren Delantero y Suspensión": 30,
 };
 
 const ALL_SLOTS = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"];
@@ -276,6 +276,37 @@ export async function handleReservasApi(request, env) {
       const endMs = startMs + durationMin * 60 * 1000;
       const endIso = formatChileIsoFromMs(endMs, date);
 
+      // Verifica que el bloque siga libre (solo 1 cliente por hora y servicio)
+      const checkRes = await fetch("https://www.googleapis.com/calendar/v3/freeBusy", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          timeMin: startIso,
+          timeMax: endIso,
+          timeZone: "America/Santiago",
+          items: [{ id: calendarId }],
+        }),
+      });
+
+      const checkData = await checkRes.json();
+      if (!checkRes.ok) {
+        return Response.json(
+          { error: checkData.error?.message || "No se pudo verificar disponibilidad" },
+          { status: 502 }
+        );
+      }
+
+      const existingBusy = checkData.calendars?.[calendarId]?.busy || [];
+      if (existingBusy.length > 0) {
+        return Response.json(
+          { error: "Ese horario ya fue tomado por otro cliente. Elige otro bloque." },
+          { status: 409 }
+        );
+      }
+
       const eventRes = await fetch(
         `https://www.googleapis.com/calendar/v3/calendars/${calIdEncoded}/events`,
         {
@@ -297,6 +328,7 @@ export async function handleReservasApi(request, env) {
               .join("\n"),
             start: { dateTime: startIso, timeZone: "America/Santiago" },
             end: { dateTime: endIso, timeZone: "America/Santiago" },
+            transparency: "opaque",
           }),
         }
       );
